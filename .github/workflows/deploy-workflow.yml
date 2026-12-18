@@ -1,0 +1,13 @@
+name: deploy work flow
+on:
+  worflow_run:
+    workflows: [ci worflow]
+    types:
+      - completed
+jobs:
+  runs-on: ubuntu-latest
+  steps:
+    - name: start deployment
+      run: echo starting deployment...
+    - name: completed deploy
+      run: echo "successfully completed deployment"
