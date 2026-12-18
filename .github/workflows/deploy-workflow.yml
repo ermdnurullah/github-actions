@@ -5,6 +5,7 @@ on:
     types:
       - completed
 jobs:
+  deployment-job:
   runs-on: ubuntu-latest
   steps:
     - name: start deployment
