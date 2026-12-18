@@ -1,15 +1,21 @@
-name: ci worflow
+
+name: CI Workflow
+
 on: push
+
 jobs:
   ci-job:
-    if: ${{github.event.worflow_run.conclusion == 'success'}}
     runs-on: ubuntu-latest
+
     steps:
-      - name: get code repo
-        run: actions/checkout/v4
-      - name: install dependencies
+      - name: Get Code Repo
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
         run: npm install
-      - name: run test
+
+      - name: Run Test
         run: npm test
-      - name: create build
-        run: npm build
+
+      - name: Create Build
+        run: npm run build
